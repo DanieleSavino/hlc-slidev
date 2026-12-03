@@ -120,7 +120,7 @@ function onMove(e: MouseEvent, pr: string) {
           <text :x="ML + PW / 2" :y="H - 2" class="ax mid">ranks</text>
           <line v-if="hover && hover.pr === P.pr" :x1="xs(PS[hover.k])" :x2="xs(PS[hover.k])" :y1="MT" :y2="MT + PH" class="cross" />
           <g v-for="S in P.ser" :key="S.a">
-            <polyline :points="S.pts" class="ln" :class="[CLS[S.a], { hero: S.a === 'BINE-TREE' }]" />
+            <path :d="`M ${S.pts}`" :style="{ d: `path('M ${S.pts}')` }" class="ln" :class="[CLS[S.a], { hero: S.a === 'BINE-TREE' }]" />
             <circle v-for="(u, i) in S.v" :key="i" :cx="xs(PS[i])" :cy="ys(u)" :r="S.a === 'BINE-TREE' ? 4 : 3.2" class="dot" :class="[CLS[S.a], { hol: isLL(P.pr, S.a, i) }]" />
             <text :x="ML + PW + 8" :y="S.ly + 4" class="dl">{{ NAMES[S.a] }}</text>
           </g>
@@ -154,12 +154,12 @@ svg { overflow: visible; }
 .ax { font-size: 11px; fill: currentColor; opacity: .6; }
 .ax.end { text-anchor: end; } .ax.mid { text-anchor: middle; }
 .cross { stroke: currentColor; stroke-opacity: .35; stroke-dasharray: 3 3; }
-.ln { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.ln { fill: none; stroke-width: 1.8; stroke-linejoin: round; transition: d .5s; } /* CSS d: the line morphs between sizes */
 .ln.hero { stroke-width: 2.8; }
-.dot { stroke: var(--ar-bg); stroke-width: 1.5; }
+.dot { stroke: var(--ar-bg); stroke-width: 1.5; transition: cy .5s; }
 .dot.hol { fill: var(--ar-bg) !important; stroke-width: 1.8; }
 .dot.hol.bt { stroke: var(--ar-bt); } .dot.hol.nt { stroke: var(--ar-nt); } .dot.hol.nr { stroke: var(--ar-nr); } .dot.hol.bf { stroke: var(--ar-bf); }
-.dl { font-size: 11.5px; font-weight: 600; fill: currentColor; }
+.dl { font-size: 11.5px; font-weight: 600; fill: currentColor; transition: y .5s; }
 .tip { fill: var(--ar-bg); stroke: var(--ar-line); }
 .tt { font-size: 11px; fill: currentColor; } .tt.b { font-weight: 700; }
 .ln.bt { stroke: var(--ar-bt); } .dot.bt, .sw.bt { fill: var(--ar-bt); background: var(--ar-bt); }

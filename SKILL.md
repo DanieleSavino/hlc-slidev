@@ -116,6 +116,7 @@ Speaker notes: everything that would otherwise be text on the slide.
 **Results charts** (see `examples/ArResults.vue`, a self-contained layout demo on toy α–β data):
 - Log–log latency vs ranks. Small multiples with a **shared y-domain**. Never use dual axes.
 - Size selector buttons above the chart; clicks step through a chosen subset of sizes.
+- Animate size changes: draw lines as `<path>` with the CSS `d: path(...)` property and `transition: d .5s`, and give dots `transition: cy .5s` and labels `transition: y .5s`, so the chart morphs between sizes. A `<polyline>` `points` attribute does not animate.
 - Direct labels at the line ends, nudged apart by at least 14 px, plus a legend row.
 - Hover crosshair + tooltip with all series at that x.
 - When protocols matter, show "SIMPLE" and "best protocol" panels. The best-protocol panel takes the per-point min, with a **hollow marker when LL won**.
